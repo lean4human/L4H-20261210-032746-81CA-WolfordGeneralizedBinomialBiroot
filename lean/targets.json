@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-032746-81CA-WolfordGeneralizedBinomialBiroot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix positive real numbers $x$ and $c$ and a positive integer $n$. For each positive integer $m$, consider the generalized binomial biroot quotient\n\n$$\n\\beta_m^n(x,c)=\n\\frac{\\displaystyle\\sum_{k=0}^{\\lceil m/n\\rceil}\n  x^k c^{m-nk}\\binom{m}{nk}}\n{\\displaystyle\\sum_{k=0}^{\\lceil m/n\\rceil-1}\n  x^k c^{m-nk-1}\\binom{m}{nk+1}}.\n$$\n\nBoth sums include their upper endpoints. Use integer exponents for $c$ and set $\\binom{m}{j}=0$ for $j>m$. Show that the denominator is positive for each positive integer $m$ and prove Wolford's convergence conjecture\n\n$$\n\\lim_{m\\to\\infty}\\beta_m^n(x,c)=\\sqrt[n]{x}.\n$$",
+          "title": "Wolford's Generalized Binomial Biroot Conjecture 3.4",
+          "value": "The claim gives a pointwise guarantee for approximating positive real roots by sampling two classes of binomial coefficients along all positive integer orders."
+        },
+        "zh": {
+          "statement": "固定正实数 $x,c$ 和正整数 $n$。对每个正整数 $m$，考虑广义二项式 Biroot 商式\n\n$$\n\\beta_m^n(x,c)=\n\\frac{\\displaystyle\\sum_{k=0}^{\\lceil m/n\\rceil}\n  x^k c^{m-nk}\\binom{m}{nk}}\n{\\displaystyle\\sum_{k=0}^{\\lceil m/n\\rceil-1}\n  x^k c^{m-nk-1}\\binom{m}{nk+1}}.\n$$\n\n两处求和均含上界，$c$ 的指数为整数，且当 $j>m$ 时取 $\\binom{m}{j}=0$。证明每个正整数 $m$ 对应的分母都为正，并证明 Wolford 提出的收敛猜想\n\n$$\n\\lim_{m\\to\\infty}\\beta_m^n(x,c)=\\sqrt[n]{x}.\n$$",
+          "title": "Wolford 广义二项式 Biroot 猜想 3.4",
+          "value": "该猜想给出正实数开根近似的逐点收敛保证。近似值取自两类二项式系数，并沿全部正整数阶数收敛。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Isaac Wolford"
+        ],
+        "locator": "§3.1.3, Conjecture 3.4 and the defining display immediately above it, printed p. 9 and PDF p. 9.",
+        "path": "README.md",
+        "prior_credit": "Isaac Wolford proposed Conjecture 3.4 and proved the square-root case as Theorem 3.3. The cited TrureTuring theorem proves the full fixed-parameter conjecture and positivity of every positive-order denominator.",
+        "revision": "f53ded31d979e47645f7e3693901be0d5623826a",
+        "sha256": "1a3070b578b39bfff1a009a2a2cc92d060c52c09aa166703f8313615d64ef7d8"
+      },
+      "state": "preparing",
+      "target_digest": "de09d153e3d026e759181a71aeeb8de03bd135cec1e6c2e966e9346481050e07"
+    }
+  }
 }
