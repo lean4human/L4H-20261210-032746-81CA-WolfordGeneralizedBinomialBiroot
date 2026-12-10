@@ -24,6 +24,30 @@
           "value": "该猜想给出正实数开根近似的逐点收敛保证。近似值取自两类二项式系数，并沿全部正整数阶数收敛。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = 1 and every positive m. Overshoot terms vanish, and the artificial zero index has no effect on the atTop limit.",
+        "correspondence": {
+          "conclusion": "Each positive-order denominator is strictly positive, and beta converges to real rpow x with inverse n exponent.",
+          "correspondence": "The manuscript and Lean definitions match the original formula and limit. The positive k = 0 denominator term ensures the explicitly recorded domain condition.",
+          "definitions": "Rational ceiling, Finset.range, signed powers and Nat.choose implement both inclusive sums. Beta is the quotient at positive orders.",
+          "hypotheses": "Both real parameters are strictly positive and the natural root index is at least one.",
+          "reviewer": "site-review-Sr2XTBzfEFvvgFBpkYVeAQls3BIClUBFPdBPY48uA6I",
+          "scope": "All fixed admissible parameters and all positive orders are included, with no rate or uniformity requirement.",
+          "source_statement": "Page 9 defines the generalized binomial quotient and states its convergence for all positive real x,c and positive integer n."
+        },
+        "dependencies": "Target imports Mathlib. The Solution imports Target and the fixed upstream module, and applies result directly. Pinned elaboration and proof CI remain pending.",
+        "domains": "The two parameters are real and strictly positive, and both root index and order are positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "8b8d968483248a2ab338c35bad4f64dd9ff887f23b67160afe4bd9a5ebd08269",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27e3563174e52e598b87d8312c6bbdc8d1df71ee5ec5d6f8186f1e0bf48dcb68"
+        },
+        "nonvacuity": "The domain contains every positive pair x,c and positive n. The k = 0 summand m c^(m−1) is positive at every positive order.",
+        "preparer": "site-publication-f53ded31d979e47645f7e3693901be0d5623826a",
+        "reviewer": "site-review-Sr2XTBzfEFvvgFBpkYVeAQls3BIClUBFPdBPY48uA6I",
+        "source_sha256": "1a3070b578b39bfff1a009a2a2cc92d060c52c09aa166703f8313615d64ef7d8",
+        "target_digest": "de09d153e3d026e759181a71aeeb8de03bd135cec1e6c2e966e9346481050e07"
+      },
       "source": {
         "authors": [
           "Isaac Wolford"
@@ -34,7 +58,7 @@
         "revision": "f53ded31d979e47645f7e3693901be0d5623826a",
         "sha256": "1a3070b578b39bfff1a009a2a2cc92d060c52c09aa166703f8313615d64ef7d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de09d153e3d026e759181a71aeeb8de03bd135cec1e6c2e966e9346481050e07"
     }
   }
