@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case n = 1 is included. The source permits no nonpositive parameter or zero root index.",
+      "clause": "parameters",
+      "conclusion": "The hypotheses govern both denominator positivity and full-sequence convergence.",
+      "definitions": "The source real parameters and natural root index correspond to the Lean telescope.",
+      "dependencies": "Mathlib supplies real and natural number types and their order relations.",
+      "hypotheses": "Strict positivity of x and c and 1 ≤ n give exactly the three source assumptions.",
+      "nonvacuity": "The domain contains x = c = 1 and every positive natural root index.",
+      "quantifiers": "All real x,c and positive natural n are universally quantified before the limit.",
+      "scope_and_credit": "Isaac Wolford gives these quantifiers explicitly in Conjecture 3.4, PDF page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If nk = m the endpoint is retained; if nk > m the binomial coefficient is zero.",
+      "clause": "numerator",
+      "conclusion": "This is the exact complete numerator in the defining display on page 9.",
+      "definitions": "Ceiling uses the exact rational quotient. The range includes the endpoint, x has exponent k, c has integer exponent m−nk, and choose has indices m,nk.",
+      "dependencies": "Mathlib supplies the rational ceiling, finite sums, integer powers and Nat.choose.",
+      "hypotheses": "The positive c assumption defines every signed power at overshooting indices.",
+      "nonvacuity": "The k = 0 numerator summand is c to the mth power and is strictly positive.",
+      "quantifiers": "For every positive m and n, natural k ranges from zero through the ceiling of m/n.",
+      "scope_and_credit": "The numerator is the source formula immediately above Wolford’s Conjecture 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the denominator includes k = 0 through m−1. Out-of-row coefficients vanish.",
+      "clause": "denominator",
+      "conclusion": "The complete denominator agrees with the source, including both shifts by one.",
+      "definitions": "For positive m,n the ceiling is at least one, so natural subtraction and range give the inclusive bound. The c exponent is m−nk−1 and choose index is nk+1.",
+      "dependencies": "The finite range, natural ceiling, integer powers and choose use Mathlib definitions.",
+      "hypotheses": "Positivity of m and n ensures the inclusive upper bound is a natural number.",
+      "nonvacuity": "At k = 0 the positive term is m times c to the integer power m−1.",
+      "quantifiers": "For each fixed positive n and positive m, k sweeps zero through ceiling(m/n)−1.",
+      "scope_and_credit": "The denominator is Wolford’s second sum in the display preceding Conjecture 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative exponents in overshooting terms are harmless since their binomial coefficients vanish.",
+      "clause": "conventions",
+      "conclusion": "The conventions preserve the literal source sums including zero overshoot terms.",
+      "definitions": "Finset.range ends one past the inclusive endpoint, integer casts precede exponent subtraction, and Nat.choose vanishes above m.",
+      "dependencies": "Mathlib provides the integer power and choose operations used in the two definitions.",
+      "hypotheses": "The strictly positive c parameter ensures signed powers are well defined.",
+      "nonvacuity": "For m = 1,n = 2 the overshooting numerator term vanishes and k = 0 is positive.",
+      "quantifiers": "The stated conventions apply to every summand in both sums for every positive order.",
+      "scope_and_credit": "Wolford explains zero extension on pages 6 and 12. These conventions preserve the page 9 sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the k = 0 term equals one for every positive n; m = 0 is outside this assertion.",
+      "clause": "quotient-domain",
+      "conclusion": "The k = 0 term m c^(m−1) is strictly positive, proving the explicit domain condition implicit in the source quotient.",
+      "definitions": "The denominator is the source finite sum, and beta uses its quotient for positive m.",
+      "dependencies": "Positivity of signed powers and nonnegativity of choose suffice. The upstream result contains this conjunct.",
+      "hypotheses": "Positive x,c and n ≥ 1 guarantee nonnegative summands and existence of the k = 0 term.",
+      "nonvacuity": "Every positive order has a strictly positive summand, so the source quotient is defined throughout its domain.",
+      "quantifiers": "The assertion quantifies over every positive natural m for each fixed admissible x,c,n.",
+      "scope_and_credit": "Wolford defines the quotient on page 9. The explicit positivity obligation faithfully records its domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding the single zero index leaves the atTop limit unchanged. The case n = 1 is included and separately handled upstream.",
+      "clause": "limit",
+      "conclusion": "Tendsto asserts precisely the convergence in the direction of Conjecture 3.4, with its exact limit value.",
+      "definitions": "Beta is the quotient for positive m and zero at m = 0. For positive x and n, real rpow with inverse n gives the positive nth root.",
+      "dependencies": "Mathlib supplies atTop, real neighborhoods and rpow. The fixed upstream result contains the exact Tendsto conclusion.",
+      "hypotheses": "The source positivity assumptions suffice for both the quotient domain and limit.",
+      "nonvacuity": "The positive orders are unbounded and every denominator there is positive, making the limit a genuine full-sequence assertion.",
+      "quantifiers": "With admissible x,c,n fixed, m tends to infinity along all natural orders.",
+      "scope_and_credit": "Wolford proves the square-root case in Theorem 3.3 and leaves the general conjecture open on pages 9 and 21. TrureTuring supplies the full result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27e3563174e52e598b87d8312c6bbdc8d1df71ee5ec5d6f8186f1e0bf48dcb68",
+  "repository": "lean4human/L4H-20261210-032746-81CA-WolfordGeneralizedBinomialBiroot",
+  "reviewer_operation": "site-review-Sr2XTBzfEFvvgFBpkYVeAQls3BIClUBFPdBPY48uA6I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independent reading of arXiv:2508.14095v3 §3.1.3, page 9, accounts for the complete three-parameter telescope, both inclusive sums and signed powers, the binomial zero extension on pages 6 and 12, and the full limit to the positive nth root. The frozen README and Target match each clause. The positive k = 0 denominator summand ensures the explicit positivity obligation is faithful to the original quotient. The n = 1 case remains included, and the zero index does not alter atTop. The decoded English and Chinese fields match the same formula and assumptions and the saved KaTeX records have no warnings. Wolford proves the square-root case only in Theorem 3.3. The fixed TrureTuring result includes every positive root index and the explicit domain assertion.",
+  "source_digest": "1a3070b578b39bfff1a009a2a2cc92d060c52c09aa166703f8313615d64ef7d8",
+  "target_id": "proposition"
+}
